@@ -9,6 +9,7 @@ import {
 } from "../site-data";
 import { Card } from "./ui/card";
 import { cn } from "@/lib/utils";
+import MouseSwarm from "./MouseSwarm";
 
 export function SkillShowcase() {
   const [activeCategory, setActiveCategory] = useState<SkillCategory>("All");
@@ -19,8 +20,9 @@ export function SkillShowcase() {
   }, [activeCategory]);
 
   return (
-    <div>
+     <div>
       <div
+      data-swarm-item
         className="flex gap-2 overflow-x-auto pb-2"
         aria-label="Filter skills by category"
       >
@@ -29,6 +31,7 @@ export function SkillShowcase() {
 
           return (
             <button
+            data-swarm-item
               key={category}
               type="button"
               onClick={() => setActiveCategory(category)}
@@ -42,22 +45,24 @@ export function SkillShowcase() {
             >
               {active && (
                 <motion.span
+                data-swarm-item
                   layoutId="active-skill-filter"
                   className="absolute inset-0 z-0 rounded-full bg-cyan-100"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   aria-hidden="true"
                 />
               )}
-              <span className="relative z-10">{category}</span>
+              <span data-swarm-item className="relative z-10">{category}</span>
             </button>
           );
         })}
       </div>
 
-      <motion.div layout className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div data-swarm-item layout className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {filteredSkills.map((skill, index) => (
             <motion.div
+            data-swarm-item
               key={skill.name}
               layout
               initial={{ opacity: 0, y: 14, scale: 0.97 }}
@@ -68,13 +73,13 @@ export function SkillShowcase() {
               transition={{ duration: 0.24, delay: index * 0.025 }}
             >
               <Card className="h-full p-5">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-semibold text-stone-100">{skill.name}</h3>
-                  <span className="rounded-full border border-white/10 px-2 py-1 text-[9px] uppercase tracking-[0.12em] text-stone-500">
+                <div data-swarm-item className="flex items-start justify-between gap-4">
+                  <h3 data-swarm-item className="font-semibold text-stone-100">{skill.name}</h3>
+                  <span data-swarm-item className="rounded-full border border-white/10 px-2 py-1 text-[9px] uppercase tracking-[0.12em] text-stone-500">
                     {skill.category}
                   </span>
                 </div>
-                <p className="mt-2 text-sm leading-6 text-stone-400">
+                <p data-swarm-item className="mt-2 text-sm leading-6 text-stone-400">
                   {skill.description}
                 </p>
               </Card>
