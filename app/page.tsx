@@ -29,8 +29,7 @@ export default function Home() {
               {profile.availability}
             </Badge>
             <p className="mt-8 text-sm font-medium uppercase tracking-[0.2em] text-stone-500">
-              Full-stack developer <span className="mx-1 text-indigo-500">/</span>
-              frontend focus
+              Full-stack web developer 
             </p>
             <HeroHeadline className="mt-5 max-w-4xl text-[clamp(3.4rem,7.4vw,6.8rem)] font-semibold leading-[0.94] tracking-[-0.075em] text-stone-100" />
             <p className="mt-7 max-w-xl text-base leading-8 text-stone-400 sm:text-lg">

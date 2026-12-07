@@ -10,7 +10,8 @@ export default function AboutPage() {
     <main className="pb-20">
       <PageHero
         eyebrow="About me"
-        title="Full-stack skills. A frontend point of view."
+        // title="Full-stack skills. A frontend point of view."
+        title=""
         description="I’m Win Htoo Naing, a full-stack developer who cares most about the frontend: how a product looks, feels, and works for the people using it."
       />
 

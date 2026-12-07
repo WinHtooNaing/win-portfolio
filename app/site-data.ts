@@ -1,7 +1,7 @@
 export const profile = {
   name: "Win Htoo Naing",
   shortName: "WHN",
-  title: "Full-Stack Developer · Frontend Focus",
+  title: "Full-Stack Developer",
   location: "Yangon, Myanmar",
   availability: "Available for full-time work",
   intro:
@@ -10,13 +10,13 @@ export const profile = {
     "I build across the stack, with a particular interest in the frontend: turning product ideas into clear, responsive interfaces, then connecting them to the systems behind them.",
   about: [
     "I’m Win Htoo Naing, a full-stack developer and Computer Technology graduate from the University of Computer Studies, Taungoo. I’m most at home building frontend experiences—shaping interfaces that feel clear, responsive, and considered on every screen.",
-    "I work with the frontend team at Origin Business Solutions. My projects also take me across the stack, using technologies such as React, Next.js, Node.js, Laravel, and React Native to build complete web and mobile applications.",
+    "I'm working as a frontend developer internship at Origin Business Solutions. My projects also take me across the stack, using technologies such as React, Next.js, Node.js, Laravel, and React Native to build complete web and mobile applications.",
   ],
 };
 
 export const highlights = [
-  { value: "Frontend first", label: "My development focus" },
-  { value: "Full-stack", label: "How I build products" },
+  { value: "Frontend development", label: "My development" },
+  { value: "Full-stack development", label: "How I build products" },
   { value: "Origin Business Solutions", label: "Current team" },
 ];
 
@@ -120,6 +120,7 @@ export const skillItems: SkillItem[] = [
     projects: "3+ projects",
     icon: "react",
   },
+ 
   {
     name: "Node.js",
     category: "Backend",
@@ -153,6 +154,17 @@ export const skillItems: SkillItem[] = [
     projects: "3+ projects",
     icon: "server",
   },
+  {
+    name : "ASP.NET Core",
+    category: "Backend",
+    description: "Building web applications and APIs with C# and .NET",
+    level: "Strong",
+    levelTone: "strong",
+    proficiency: 70,
+    years: "1+ years",
+    projects: "Personal projects",
+    icon: "server",
+  },
   
   {
     name: "MongoDB",
@@ -163,6 +175,17 @@ export const skillItems: SkillItem[] = [
     proficiency: 80,
     years: "3+ years",
     projects: "10+ projects",
+    icon: "database",
+  },
+  {
+    name: "MySQL",
+    category: "Database",
+    description: "Working with relational data and SQL-backed applications",
+    level: "Advanced",
+    levelTone: "advanced",
+    proficiency: 80,
+    years: "1+ years",
+    projects: "3+ projects",
     icon: "database",
   },
   {
