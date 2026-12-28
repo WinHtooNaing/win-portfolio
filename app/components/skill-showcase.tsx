@@ -1,92 +1,143 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import {
-  skillCategories,
-  skillItems,
-  type SkillCategory,
-} from "../site-data";
-import { Card } from "./ui/card";
-import { cn } from "@/lib/utils";
-import MouseSwarm from "./MouseSwarm";
+  siDocker,
+  siDotnet,
+  siDrizzle,
+  siExpress,
+  siGithub,
+  siGithubactions,
+  siLaravel,
+  siMongodb,
+  siMysql,
+  siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
+  siPrisma,
+  siReact,
+  siSupabase,
+  siVuedotjs,
+} from "simple-icons";
+import type { SimpleIcon } from "simple-icons";
+import { skillCategories, skillItems } from "../site-data";
+import { prefersReducedMotion } from "../../lib/utils";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const skillIcons: Record<string, SimpleIcon> = {
+  React: siReact,
+  "Next.js": siNextdotjs,
+  "Vue.js": siVuedotjs,
+  "React Native": siReact,
+  "Node.js": siNodedotjs,
+  "Express.js": siExpress,
+  Laravel: siLaravel,
+  "ASP.NET Core": siDotnet,
+  MongoDB: siMongodb,
+  MySQL: siMysql,
+  PostgreSQL: siPostgresql,
+  Supabase: siSupabase,
+  Prisma: siPrisma,
+  "Drizzle ORM": siDrizzle,
+  "Git & GitHub": siGithub,
+  "CI/CD": siGithubactions,
+  Docker: siDocker,
+};
 
 export function SkillShowcase() {
-  const [activeCategory, setActiveCategory] = useState<SkillCategory>("All");
+  const showcaseRef = useRef<HTMLDivElement>(null);
 
-  const filteredSkills = useMemo(() => {
-    if (activeCategory === "All") return skillItems;
-    return skillItems.filter((skill) => skill.category === activeCategory);
-  }, [activeCategory]);
+  useGSAP(
+    () => {
+      const root = showcaseRef.current;
+      if (!root || prefersReducedMotion()) return;
+
+      const categories = root.querySelectorAll<HTMLElement>(".skill-category");
+
+      categories.forEach((category) => {
+        const title = category.querySelector(".skill-category__title");
+        const chips = category.querySelectorAll(".skill-chip");
+        if (!title || !chips.length) return;
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: category,
+            start: "top 86%",
+            once: true,
+          },
+        });
+
+        timeline
+          .from(title, {
+            x: -36,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: "power3.out",
+          })
+          .from(
+            chips,
+            {
+              y: 26,
+              autoAlpha: 0,
+              scale: 0.9,
+              duration: 0.6,
+              stagger: 0.05,
+              ease: "power3.out",
+            },
+            "-=0.4",
+          );
+      });
+    },
+    { scope: showcaseRef },
+  );
 
   return (
-     <div>
-      <div
-      data-swarm-item
-        className="flex gap-2 overflow-x-auto pb-2"
-        aria-label="Filter skills by category"
-      >
-        {skillCategories.map((category) => {
-          const active = category === activeCategory;
+    <div className="skill-showcase" ref={showcaseRef}>
+      {skillCategories.slice(1).map((category) => {
+        const categorySkills = skillItems.filter(
+          (skill) => skill.category === category,
+        );
 
-          return (
-            <button
-            data-swarm-item
-              key={category}
-              type="button"
-              onClick={() => setActiveCategory(category)}
-              aria-pressed={active}
-              className={cn(
-                "relative isolate shrink-0 overflow-hidden rounded-full border px-4 py-2.5 text-xs font-medium transition duration-200",
-                active
-                  ? "border-cyan-100 text-slate-950"
-                  : "border-white/10 bg-white/[0.025] text-stone-400 hover:border-white/25 hover:text-stone-100",
-              )}
+        return (
+          <section
+            className="skill-category"
+            key={category}
+            aria-labelledby={`skill-category-${category.toLowerCase()}`}
+          >
+            <h3
+              className="skill-category__title"
+              id={`skill-category-${category.toLowerCase()}`}
             >
-              {active && (
-                <motion.span
-                data-swarm-item
-                  layoutId="active-skill-filter"
-                  className="absolute inset-0 z-0 rounded-full bg-cyan-100"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  aria-hidden="true"
-                />
-              )}
-              <span data-swarm-item className="relative z-10">{category}</span>
-            </button>
-          );
-        })}
-      </div>
+              {category}
+            </h3>
+            <ul className="skill-category__list">
+              {categorySkills.map((skill) => {
+                const icon = skillIcons[skill.name];
+                const iconColor =
+                  icon.hex === "000000" ? "#f4f4f4" : `#${icon.hex}`;
 
-      <motion.div data-swarm-item layout className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {filteredSkills.map((skill, index) => (
-            <motion.div
-            data-swarm-item
-              key={skill.name}
-              layout
-              initial={{ opacity: 0, y: 14, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.97 }}
-              whileHover={{ y: -5, scale: 1.015 }}
-              whileTap={{ scale: 0.985 }}
-              transition={{ duration: 0.24, delay: index * 0.025 }}
-            >
-              <Card className="h-full p-5">
-                <div data-swarm-item className="flex items-start justify-between gap-4">
-                  <h3 data-swarm-item className="font-semibold text-stone-100">{skill.name}</h3>
-                  <span data-swarm-item className="rounded-full border border-white/10 px-2 py-1 text-[9px] uppercase tracking-[0.12em] text-stone-500">
-                    {skill.category}
-                  </span>
-                </div>
-                <p data-swarm-item className="mt-2 text-sm leading-6 text-stone-400">
-                  {skill.description}
-                </p>
-              </Card>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+                return (
+                  <li className="skill-chip" key={skill.name}>
+                    <svg
+                      className="skill-chip__icon"
+                      viewBox="0 0 24 24"
+                      fill={iconColor}
+                      aria-hidden="true"
+                    >
+                      <path d={icon.path} />
+                    </svg>
+                    <span className="skill-chip__name">{skill.name}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
     </div>
   );
 }

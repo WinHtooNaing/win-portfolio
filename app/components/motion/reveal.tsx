@@ -4,12 +4,75 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { MotionConfig } from "motion/react";
+import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
+
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  return (
+    <motion.div
+      className="scroll-progress"
+      style={{ scaleX }}
+      aria-hidden="true"
+    />
+  );
+}
+
+export function ScrollParallax({
+  className,
+  trigger,
+  yPercent = -18,
+  scale = 1.12,
+}: {
+  className: string;
+  /** Selector for the scrub trigger; defaults to the closest section. */
+  trigger?: string;
+  yPercent?: number;
+  scale?: number;
+}) {
+  const parallaxRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const element = parallaxRef.current;
+      const triggerElement = trigger
+        ? document.querySelector(trigger)
+        : (element?.closest("section") ?? element?.parentElement);
+      if (
+        !element ||
+        !triggerElement ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+
+      gsap.to(element, {
+        yPercent,
+        scale,
+        ease: "none",
+        scrollTrigger: {
+          trigger: triggerElement,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
+    },
+    { dependencies: [trigger, yPercent, scale], scope: parallaxRef },
+  );
+
+  return <div ref={parallaxRef} className={className} aria-hidden="true" />;
 }
 
 export function Reveal({
