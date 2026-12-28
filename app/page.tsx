@@ -3,67 +3,25 @@ import Image from "next/image";
 import {
   contactLinks,
   experience,
-  highlights,
   profile,
   projects,
   services,
   skills,
 } from "./site-data";
+import { Hero } from "./components/hero";
 import { SkillShowcase } from "./components/skill-showcase";
-import { TypingTitle } from "./components/typing-title";
+import { TechMarquee } from "./components/motion/marquee";
+import { SplitHeading } from "./components/motion/split-heading";
+import { ScrubText } from "./components/motion/scrub-text";
+import { TimelineLine } from "./components/motion/timeline";
+import { ParallaxMedia } from "./components/motion/parallax-media";
 import { Reveal, ScrollParallax } from "./components/motion/reveal";
 
 export default function Home() {
   return (
     <main>
-      <section id="home" className="hero-section ">
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-orb" aria-hidden="true" />
-        <div className="hero-inner">
-          <div className="hero-copy">
-            <TypingTitle />
-            <p className="hero-description">{profile.heroDescription}</p>
-            <div className="hero-actions">
-              <a
-                className="button-secondary"
-                href="/cv.pdf"
-                download="Win-Htoo-Naing-CV.pdf"
-              >
-                Hire me <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <div className="hero-meta">
-              <span>{profile.location}</span>
-              <span className="hero-meta__separator" aria-hidden="true" />
-              <span>Building for the web</span>
-            </div>
-          </div>
-
-          <aside className="hero-aside" aria-label="Portfolio overview">
-            <div className="hero-orbit hero-orbit--outer" aria-hidden="true" />
-            <div className="hero-orbit hero-orbit--inner" aria-hidden="true" />
-            <div className="hero-stats">
-              <div className="hero-stat">
-                <p className="hero-stat__value">1+</p>
-                <p className="hero-stat__label">Years of Experience</p>
-              </div>
-              <div className="hero-stat">
-                <p className="hero-stat__value">
-                  {String(skills.length).padStart(2, "0")}+
-                </p>
-                <p className="hero-stat__label">Tools and technologies</p>
-              </div>
-              <div className="hero-stat">
-                <p className="hero-stat__value">5+</p>
-                <p className="hero-stat__label">Completed Projects</p>
-              </div>
-            </div>
-          </aside>
-        </div>
-        <a className="hero-scroll" href="#about">
-          Scroll to explore <span aria-hidden="true">↓</span>
-        </a>
-      </section>
+      <Hero />
+      <TechMarquee items={skills} />
 
       <section id="about" className="section-shell section-block">
         <Reveal className="section-heading">
@@ -71,9 +29,7 @@ export default function Home() {
         </Reveal>
         <Reveal className="about-content" staggerChildren>
           <div className="about-copy">
-            {profile.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            <ScrubText paragraphs={profile.about} />
             <a
               className="text-link"
               href="/cv.pdf"
@@ -115,17 +71,23 @@ export default function Home() {
               <span aria-hidden="true">✳</span> My experience
             </h2>
           </Reveal>
-          <Reveal className="experience-list" staggerChildren>
-            {experience.map((item) => (
-              <article className="experience-item" key={item.role}>
-                <p className="experience-item__organization">
-                  {item.organization}
-                </p>
-                <h3 className="experience-item__role">{item.role}</h3>
-                <p className="experience-item__period">{item.period}</p>
-              </article>
-            ))}
-          </Reveal>
+          <div className="experience-timeline-wrap">
+            <TimelineLine
+              className="experience-timeline"
+              triggerSelector=".experience-list"
+            />
+            <Reveal className="experience-list" staggerChildren>
+              {experience.map((item) => (
+                <article className="experience-item" key={item.role}>
+                  <p className="experience-item__organization">
+                    {item.organization}
+                  </p>
+                  <h3 className="experience-item__role">{item.role}</h3>
+                  <p className="experience-item__period">{item.period}</p>
+                </article>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -137,11 +99,10 @@ export default function Home() {
           >
             <div>
               <p className="eyebrow">04 / Selected work</p>
-              <h2>
-                Projects I’ve built.
-                <br />
-                <span>Made to be useful.</span>
-              </h2>
+              <SplitHeading
+                lines={["Projects I’ve built.", "Made to be useful."]}
+                accentLines={[1]}
+              />
             </div>
             <p className="section-heading__aside">
               A selection of web and mobile projects, from considered interfaces
@@ -158,14 +119,16 @@ export default function Home() {
                   rel="noreferrer"
                   aria-label={`View ${project.title}`}
                 >
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    quality={90}
-                    className="object-contain"
-                    sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1320px) calc((100vw - 4.5rem) / 2), 39rem"
-                  />
+                  <ParallaxMedia className="project-card__media">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fill
+                      quality={90}
+                      className="object-contain"
+                      sizes="(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1320px) calc((100vw - 4.5rem) / 2), 39rem"
+                    />
+                  </ParallaxMedia>
                   <span className="project-card__number">0{index + 1}</span>
                 </a>
                 <div className="project-card__body">
@@ -209,19 +172,28 @@ export default function Home() {
         className="section-shell section-block contact-section"
       >
         <Reveal className="contact-card" staggerChildren>
-          <div className="contact-card__glow" aria-hidden="true" />
+          <ScrollParallax
+            className="contact-card__glow"
+            trigger=".contact-card"
+            yPercent={-24}
+            scale={1.1}
+          />
           <div className="contact-card__main">
             <p className="eyebrow">05 / Get in touch</p>
-            <h2>
-              Have an idea?
-              <br />
-              <span>Let’s build it.</span>
-            </h2>
+            <SplitHeading
+              lines={["Have an idea?", "Let’s build it."]}
+              accentLines={[1]}
+              className="contact-card__title"
+            />
             <p>
               Have a role, project, or collaboration in mind? I’d be glad to
               hear what you’re working on.
             </p>
-            <a className="button-primary" href={contactLinks[0].href}>
+            <a
+              className="button-primary"
+              href={contactLinks[0].href}
+              data-magnetic
+            >
               Start a conversation <span aria-hidden="true">↗</span>
             </a>
           </div>

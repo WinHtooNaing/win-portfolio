@@ -29,34 +29,47 @@ export function ScrollProgress() {
   );
 }
 
-export function ScrollParallax({ className }: { className: string }) {
+export function ScrollParallax({
+  className,
+  trigger,
+  yPercent = -18,
+  scale = 1.12,
+}: {
+  className: string;
+  /** Selector for the scrub trigger; defaults to the closest section. */
+  trigger?: string;
+  yPercent?: number;
+  scale?: number;
+}) {
   const parallaxRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const element = parallaxRef.current;
-      const trigger = element?.closest(".experience-section");
+      const triggerElement = trigger
+        ? document.querySelector(trigger)
+        : (element?.closest("section") ?? element?.parentElement);
       if (
         !element ||
-        !trigger ||
+        !triggerElement ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
         return;
       }
 
       gsap.to(element, {
-        yPercent: -18,
-        scale: 1.12,
+        yPercent,
+        scale,
         ease: "none",
         scrollTrigger: {
-          trigger,
+          trigger: triggerElement,
           start: "top bottom",
           end: "bottom top",
           scrub: 1,
         },
       });
     },
-    { scope: parallaxRef },
+    { dependencies: [trigger, yPercent, scale], scope: parallaxRef },
   );
 
   return <div ref={parallaxRef} className={className} aria-hidden="true" />;

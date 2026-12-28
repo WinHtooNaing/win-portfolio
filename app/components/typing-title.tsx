@@ -38,11 +38,10 @@ export function TypingTitle() {
         </span>
         <span className="hero-title__caret" aria-hidden="true" />
       </span>
-      <span
-        className="hero-title__line hero-title__line--light text-8xl"
-        aria-hidden="true"
-      >
-        Developer
+      <span className="hero-title__mask" aria-hidden="true">
+        <span className="hero-title__line hero-title__line--light text-8xl">
+          Developer
+        </span>
       </span>
     </h1>
   );
