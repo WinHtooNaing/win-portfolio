@@ -4,12 +4,62 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { MotionConfig } from "motion/react";
+import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
+
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  return (
+    <motion.div
+      className="scroll-progress"
+      style={{ scaleX }}
+      aria-hidden="true"
+    />
+  );
+}
+
+export function ScrollParallax({ className }: { className: string }) {
+  const parallaxRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const element = parallaxRef.current;
+      const trigger = element?.closest(".experience-section");
+      if (
+        !element ||
+        !trigger ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+
+      gsap.to(element, {
+        yPercent: -18,
+        scale: 1.12,
+        ease: "none",
+        scrollTrigger: {
+          trigger,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
+    },
+    { scope: parallaxRef },
+  );
+
+  return <div ref={parallaxRef} className={className} aria-hidden="true" />;
 }
 
 export function Reveal({

@@ -7,7 +7,7 @@ export const profile = {
   intro:
     "I’m a full-stack developer with a strong focus on frontend engineering. I build responsive, accessible interfaces and bring the backend experience to connect them to reliable application logic and data.",
   heroDescription:
-    "I build across the stack, with a particular interest in the frontend: turning product ideas into clear, responsive interfaces, then connecting them to the systems behind them.",
+    "Hi! I'm Win Htoo Naing. Full Stack Developer with 1+ years of experience building scalable and user-friendly web applications, with a strong focus on frontend development.",
   about: [
     "I’m Win Htoo Naing, a full-stack developer and Computer Technology graduate from the University of Computer Studies, Taungoo. I’m most at home building frontend experiences—shaping interfaces that feel clear, responsive, and considered on every screen.",
     "I'm working as a frontend developer internship at Origin Business Solutions. My projects also take me across the stack, using technologies such as React, Next.js, Node.js, Laravel, and React Native to build complete web and mobile applications.",
@@ -26,11 +26,7 @@ export const services = [
     description:
       "I build responsive interfaces with React and Next.js, focusing on clear structure, reusable components, accessibility, and the details that make products easy to use.",
   },
-  {
-    title: "UI implementation",
-    description:
-      "I translate product requirements and visual designs into consistent interfaces, thoughtful interactions, and reusable UI patterns.",
-  },
+
   {
     title: "Full-stack development",
     description:
@@ -67,11 +63,11 @@ export type SkillItem = {
   name: string;
   category: SkillCategory;
   description: string;
-  level: string;
-  levelTone: "expert" | "advanced" | "strong";
-  proficiency: number;
-  years: string;
-  projects: string;
+  level?: string;
+  levelTone?: "expert" | "advanced" | "strong";
+  proficiency?: number;
+  years?: string;
+  projects?: string;
   icon: "react" | "next" | "server" | "database" | "cloud" | "tool" | "soft";
 };
 
@@ -79,7 +75,8 @@ export const skillItems: SkillItem[] = [
   {
     name: "React",
     category: "Frontend",
-    description: "Building reusable, interactive interfaces with components and state",
+    description:
+      "Building reusable, interactive interfaces with components and state",
     level: "Expert",
     levelTone: "expert",
     proficiency: 90,
@@ -90,7 +87,8 @@ export const skillItems: SkillItem[] = [
   {
     name: "Next.js",
     category: "Frontend",
-    description: "Building full-stack web applications with React and the App Router",
+    description:
+      "Building full-stack web applications with React and the App Router",
     level: "Expert",
     levelTone: "expert",
     proficiency: 90,
@@ -101,7 +99,8 @@ export const skillItems: SkillItem[] = [
   {
     name: "Vue.js",
     category: "Frontend",
-    description: "Exploring a progressive framework for building web interfaces",
+    description:
+      "Exploring a progressive framework for building web interfaces",
     level: "Strong",
     levelTone: "strong",
     proficiency: 70,
@@ -120,7 +119,7 @@ export const skillItems: SkillItem[] = [
     projects: "3+ projects",
     icon: "react",
   },
- 
+
   {
     name: "Node.js",
     category: "Backend",
@@ -155,7 +154,7 @@ export const skillItems: SkillItem[] = [
     icon: "server",
   },
   {
-    name : "ASP.NET Core",
+    name: "ASP.NET Core",
     category: "Backend",
     description: "Building web applications and APIs with C# and .NET",
     level: "Strong",
@@ -165,7 +164,7 @@ export const skillItems: SkillItem[] = [
     projects: "Personal projects",
     icon: "server",
   },
-  
+
   {
     name: "MongoDB",
     category: "Database",
@@ -232,7 +231,7 @@ export const skillItems: SkillItem[] = [
     projects: "Personal projects",
     icon: "database",
   },
- 
+
   {
     name: "Git & GitHub",
     category: "Tools",
@@ -245,9 +244,10 @@ export const skillItems: SkillItem[] = [
     icon: "tool",
   },
   {
-    name : "Docker",
+    name: "Docker",
     category: "Tools",
-    description: "Containerizing applications for consistent development and deployment",
+    description:
+      "Containerizing applications for consistent development and deployment",
     level: "Strong",
     levelTone: "strong",
     proficiency: 70,
@@ -255,30 +255,30 @@ export const skillItems: SkillItem[] = [
     projects: "Personal projects",
     icon: "tool",
   },
- 
-  
+  {
+    name: "CI/CD",
+    category: "Tools",
+    description: "Automating build, test, and deployment workflows",
+    icon: "tool",
+  },
 ];
 
 export const skills = skillItems.map((skill) => skill.name);
 
 export const experience = [
   {
-    period: "Current",
-    role: "Frontend Developer Internship · Origin Business Solutions",
+    period: "Oct 2026 - Dec 2026",
+    organization: "Origin Business Solutions",
+    role: "Frontend Developer Internship",
     details:
       "Part of the frontend team, contributing to web interface development and collaborating on product work.",
   },
   {
-    period: "Education",
-    role: "Computer Technology · University of Computer Studies, Taungoo",
+    period: "2022 - 2026",
+    organization: "University of Computer Studies, Taungoo",
+    role: "Computer Technology",
     details:
       "Graduated in Computer Technology, developing a foundation in software development and technical problem solving.",
-  },
-  {
-    period: "Independent work",
-    role: "Web & mobile development",
-    details:
-      "Built web and mobile projects with React, Next.js, Node.js, Laravel, and React Native, taking ideas from interface through backend implementation.",
   },
 ];
 
@@ -341,24 +341,24 @@ export const projects = [
     liveUrl: "https://github.com/WinHtooNaing/Restaurant-Management-System",
   },
   {
-  title: "TechHeaven – CMS & E-Commerce Platform",
-  description:
-    "A full-featured CMS and e-commerce platform featuring a customer-facing landing page and an admin dashboard for managing products, categories, collections, and website content. Developed the frontend with React, TypeScript, and modern state management tools, integrating REST APIs powered by NestJS and Prisma.",
-  stack: [
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "TanStack Query",
-    "Zustand",
-    "NestJS",
-    "Prisma"
-  ],
-  image: "/projects/tech.png",
-  imageAlt: "Preview of TechHeaven CMS and E-Commerce Platform",
-  githubUrl: "https://github.com/WinHtooNaing/cms-landing-page",
-  liveUrl: "https://cms-landing-page-iota.vercel.app",
-}
+    title: "TechHeaven – CMS & E-Commerce Platform",
+    description:
+      "A full-featured CMS and e-commerce platform featuring a customer-facing landing page and an admin dashboard for managing products, categories, collections, and website content. Developed the frontend with React, TypeScript, and modern state management tools, integrating REST APIs powered by NestJS and Prisma.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "TanStack Query",
+      "Zustand",
+      "NestJS",
+      "Prisma",
+    ],
+    image: "/projects/tech.png",
+    imageAlt: "Preview of TechHeaven CMS and E-Commerce Platform",
+    githubUrl: "https://github.com/WinHtooNaing/cms-landing-page",
+    liveUrl: "https://cms-landing-page-iota.vercel.app",
+  },
 ];
 
 export const contactLinks = [
